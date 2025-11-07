@@ -28,12 +28,29 @@
     function handleClick() {
         goto('/menu');
     }
+
+    function handleTouch(event) {
+        event.preventDefault();
+        goto('/menu');
+    }
+
+    function handleKeydown(event) {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            goto('/menu');
+        }
+    }
 </script>
 
+<!-- svelte-ignore a11y_click_events_have_key_events -->
 <div
     class="carousel-container"
     on:click={handleClick}
-    
+    on:touchstart={handleTouch}
+    on:touchend={handleTouch}
+    on:keydown={handleKeydown}
+    role="button"
+    tabindex="0"
 >
     {#each images as image, i}
         {#if i === index}
@@ -48,11 +65,15 @@
 
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 <!-- svelte-ignore a11y_no_static_element_interactions -->
+<!-- svelte-ignore a11y_click_events_have_key_events -->
 <div
     class="red-rectangle"
     on:click={handleClick}
-   
-    
+    on:touchstart={handleTouch}
+    on:touchend={handleTouch}
+    on:keydown={handleKeydown}
+    role="button"
+    tabindex="0"
 >
     <div>
         <h1 class="front-page-type">Explore Further</h1>
@@ -61,15 +82,12 @@
     </div>
 </div>
 
-<div class="touchscreen-graphic" on:click={handleClick}>
+<!-- svelte-ignore a11y_click_events_have_key_events -->
+<div class="touchscreen-graphic" on:click={handleClick} on:touchstart={handleTouch} on:touchend={handleTouch} on:keydown={handleKeydown} role="button" tabindex="0">
     <img src="/images/touchscreen-to-start.png" alt="" />
 </div>
 
 <style>
-    .touchscreen-png {
-        width: 150px;
-        height: 100%;
-    }
 
     h1 {
         letter-spacing: 0.8rem;
@@ -109,7 +127,7 @@
         width: 100vw;
         height: 100vh;
         overflow: hidden;
-        cursor: pointer;
+        cursor: none;
     }
 
     .carousel-container::after {
@@ -152,6 +170,6 @@
         background-color: var(--branding-secondary-red);
         z-index: 98;
         padding: 35px 35px 35px 100px;
-        cursor: pointer;
+        cursor: none;
     }
 </style>
